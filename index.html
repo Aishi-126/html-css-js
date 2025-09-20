@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image and Text Editor</title>
+    <!-- Swiper.js CSS from CDN -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;700&family=Inter:wght@400;700&family=Pacifico&family=Playfair+Display:wght@400;700&display=swap"
+        rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f2f5;
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            max-width: 1200px;
+            padding: 20px;
+            box-sizing: border-box;
+            background-color: #fff;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            border-radius: 12px;
+        }
+
+        .main-heading {
+            text-align: center;
+            color: #1a237e;
+            margin-bottom: 20px;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .main-content {
+            display: flex;
+            flex-direction: row;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .sidebar {
+            flex: 1;
+            min-width: 280px;
+            padding: 20px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .sidebar-heading {
+            color: #34495e;
+            border-bottom: 2px solid #ccc;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .controls-group {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .control-item {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .control-label {
+            font-weight: bold;
+            color: #555;
+            font-size: 0.9em;
+        }
+
+        .control-button {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        .add-text-button {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        .add-text-button:hover {
+            background-color: #45a049;
+            transform: translateY(-2px);
+        }
+
+        .control-select,
+        .control-input {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+
+        .text-align-buttons {
+            display: flex;
+            gap: 5px;
+        }
+
+        .text-align-btn {
+            background-color: #e9ecef;
+            color: #333;
+            border: 1px solid #ccc;
+            padding: 8px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .text-align-btn:hover {
+            background-color: #dee2e6;
+        }
+
+        .image-viewer {
+            flex: 2;
+            min-width: 300px;
+            position: relative;
+            background-color: #e9ecef;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .swiper-container {
+            width: 100%;
+            height: 100%;
+        }
+
+        .swiper-slide {
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .text-container {
+            position: absolute;
+            cursor: grab;
+            padding: 10px;
+            border: 2px solid transparent;
+            min-width: 150px;
+            max-width: 90%;
+            text-align: center;
+            border-radius: 8px;
+            transition: border-color 0.2s;
+        }
+
+        .text-container:hover {
+            border-color: #4CAF50;
+        }
+
+        .text-container.active {
+            border-color: #2196F3;
+            box-shadow: 0 0 10px rgba(33, 150, 243, 0.5);
+        }
+
+        .text-content {
+            font-family: 'Inter', sans-serif;
+            font-size: 20px;
+            color: #ffffff;
+            line-height: 1.5;
+            margin: 0;
+            padding: 5px;
+            outline: none;
+            min-width: 100px;
+            word-wrap: break-word;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7);
+        }
+
+        .swiper-button-prev,
+        .swiper-button-next {
+            color: #333;
+            background-color: rgba(255, 255, 255, 0.7);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        .swiper-button-prev:hover,
+        .swiper-button-next:hover {
+            background-color: rgba(255, 255, 255, 0.9);
+            transform: scale(1.1);
+        }
+
+        .arrow-icon {
+            width: 24px;
+            height: 24px;
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                min-width: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1 class="main-heading">Image and Text Editor</h1>
+
+        <div class="main-content">
+
+            <div class="sidebar">
+                <h2 class="sidebar-heading">Text Properties</h2>
+                <div class="controls-group">
+                    <button id="addTextBtn" class="control-button add-text-button">
+                        Add Text
+                    </button>
+                    <div class="control-item">
+                        <label for="fontFamily" class="control-label">Font Family</label>
+                        <select id="fontFamily" class="control-select">
+                            <option value="Inter, sans-serif">Inter</option>
+                            <option value="'Pacifico', cursive">Pacifico</option>
+                            <option value="'Cormorant Garamond', serif">Cormorant Garamond</option>
+                            <option value="'Playfair Display', serif">Playfair Display</option>
+                        </select>
+                    </div>
+                    <div class="control-item">
+                        <label for="fontSize" class="control-label">Font Size</label>
+                        <input type="number" id="fontSize" min="8" max="72" value="20" class="control-input">
+                    </div>
+                    <div class="control-item">
+                        <label for="fontColor" class="control-label">Font Color</label>
+                        <input type="color" id="fontColor" value="#ffffff" class="control-input color-input">
+                    </div>
+                    <div class="control-item">
+                        <label class="control-label">Text Align</label>
+                        <div class="text-align-buttons">
+                            <button class="text-align-btn" data-align="left">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <line x1="21" x2="3" y1="6" y2="6" />
+                                    <line x1="15" x2="3" y1="12" y2="12" />
+                                    <line x1="17" x2="3" y1="18" y2="18" />
+                                </svg>
+                            </button>
+                            <button class="text-align-btn" data-align="center">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <line x1="21" x2="3" y1="6" y2="6" />
+                                    <line x1="17" x2="7" y1="12" y2="12" />
+                                    <line x1="19" x2="5" y1="18" y2="18" />
+                                </svg>
+                            </button>
+                            <button class="text-align-btn" data-align="right">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <line x1="21" x2="3" y1="6" y2="6" />
+                                    <line x1="21" x2="9" y1="12" y2="12" />
+                                    <line x1="21" x2="7" y1="18" y2="18" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="image-viewer">
+                <div class="swiper swiper-container">
+                    <div class="swiper-wrapper">
+
+                        <div class="swiper-slide"
+                            style="background-image: url('https://placehold.co/900x1600/fde047/65a30d?text=Page+1');">
+                            <div class="text-container" style="top: 50%; left: 50%; transform: translate(-50%, -50%);">
+                                <p class="text-content" contenteditable="true">We invite you and your family's gracious
+                                    presence and blessing</p>
+                            </div>
+                        </div>
+
+                        <div class="swiper-slide"
+                            style="background-image: url('https://placehold.co/900x1600/60a5fa/1e40af?text=Page+2');">
+                            <div class="text-container" style="top: 20%; left: 50%; transform: translate(-50%, -50%);">
+                                <p class="text-content" contenteditable="true">This is an example of a second page.</p>
+                            </div>
+                        </div>
+
+                        <div class="swiper-slide" style="background-image: url('images/invitation-3.jpg');">
+                            <div class="text-container" style="top: 80%; left: 50%; transform: translate(-50%, -50%);">
+                                <p class="text-content" contenteditable="true">The third page can also be edited.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="swiper-button-prev">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="arrow-icon" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+                        </svg>
+                    </div>
+                    <div class="swiper-button-next">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="arrow-icon" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                        </svg>
+                    </div>
+                    <div class="swiper-pagination"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Swiper.js JS from CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <!-- Your custom script -->
+    <script src="script.js"></script>
+</body>
+
+</html>
